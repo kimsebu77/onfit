@@ -1,0 +1,412 @@
+/* ===== 변수 ===== */
+.closet {
+  --camel-grad: linear-gradient(145deg, #c49a6c, #8b5e3c);
+  --camel: #c49a6c;
+  --brown: #8b5e3c;
+  --text: #2b2118;
+  --text-sub: #8b7355;
+  --line: #e5e5e5;
+  --bg-cream: #ffff;
+  --bg-beige: #f3f3f3;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== 제목 / 검색 / 카테고리 ===== */
+.closet-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.closet-search {
+  width: 100%;
+  padding: 18px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-cream);
+  font-size: 14px;
+  outline: none;
+}
+
+.closet-search:focus {
+  border-color: var(--camel);
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-sub);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-btn.active {
+  background: var(--camel-grad);
+  border-color: transparent;
+  color: #fff8ee;
+}
+
+/* ===== 옷 / 코디 세그먼트 (슬라이드) ===== */
+.closet-segment {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--bg-beige);
+}
+
+.seg-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.closet-segment.right .seg-indicator {
+  transform: translateX(100%);
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.seg-btn.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== 그리드 / 카드 ===== */
+.closet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.closet-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--bg-beige);
+  overflow: hidden;
+}
+
+.closet-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closet-name {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.closet-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.empty-box {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.empty-box p {
+  margin: 0;
+}
+
+/* ===== 코디 콜라주 (2x2) ===== */
+.outfit-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--bg-beige);
+  overflow: hidden;
+}
+
+.collage-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8dcc8;
+  overflow: hidden;
+}
+
+.collage-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collage-icon {
+  color: #b79c78;
+  font-size: 22px;
+}
+
+/* ===== FAB ===== */
+.fab-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 8;
+}
+
+.fab {
+  position: fixed;
+  bottom: 90px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+@media (min-width: 430px) {
+  .fab {
+    right: calc(50% - 215px + 16px);
+  }
+}
+
+.fab-main {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 20%;
+  background: var(--camel-grad);
+  color: #fff8ee;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease-pop),
+    border-radius 0.3s ease;
+}
+
+.fab.open .fab-main {
+  transform: rotate(45deg);
+  border-radius: 50%;
+}
+
+.fab-main:active {
+  transform: scale(0.9);
+}
+
+.fab.open .fab-main:active {
+  transform: rotate(45deg) scale(0.9);
+}
+
+.fab-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px) scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease-pop);
+}
+
+button.fab-item {
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.fab.open .fab-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.fab.open .fab-item-1 {
+  transition-delay: 0.03s;
+}
+
+.fab.open .fab-item-2 {
+  transition-delay: 0.08s;
+}
+
+.fab-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--brown);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.fab-label {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 바텀시트 ===== */
+.sheet-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 20;
+}
+
+.sheet {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 21;
+  width: 100%;
+  max-width: 430px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px 16px 24px;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg-cream);
+  animation: sheetUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sheet-close {
+  border: none;
+  background: none;
+  font-size: 18px;
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.sheet-hint {
+  margin: 14px 0 10px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pick-card {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick-card .closet-thumb {
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.pick-card.picked .closet-thumb {
+  border-color: var(--camel);
+}
+
+.pick-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--camel-grad);
+  color: #fff8ee;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-save {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 14px;
+  background: var(--camel-grad);
+  color: #fff8ee;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.sheet-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
