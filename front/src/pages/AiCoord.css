@@ -1,0 +1,206 @@
+/* ===== AI 코디 ===== */
+#ai-coord {
+  color: var(--text, #2b2118);
+}
+
+.ai-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+  font-size: 22px;
+}
+
+.ai-title svg {
+  color: var(--camel, #c49a6c);
+}
+
+/* 날씨 */
+.ai-weather {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.ai-weather p {
+  margin: 0;
+}
+
+.ai-temp {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.ai-desc {
+  font-size: 13px;
+  color: #bbb;
+}
+
+.ai-message {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 로딩 / 빈 화면 / 에러 */
+.ai-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text-sub, #8b7355);
+  font-size: 14px;
+}
+
+.ai-state p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ai-spin {
+  color: var(--camel, #c49a6c);
+  animation: aiSpin 1.4s linear infinite;
+}
+
+@keyframes aiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 추천 탭 */
+.ai-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 12px;
+}
+
+.ai-tab {
+  padding: 8px 16px;
+  border: 1px solid var(--line, #e5e5e5);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-sub, #8b7355);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ai-tab.active {
+  background: var(--camel-grad, linear-gradient(145deg, #c49a6c, #8b5e3c));
+  border-color: transparent;
+  color: #fff8ee;
+}
+
+/* 추천 옷 */
+.ai-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-item {
+  position: relative;
+}
+
+.ai-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #f3f3f3;
+}
+
+.ai-item p {
+  margin: 6px 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ai-item-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.75);
+  color: #fff8ee;
+  font-size: 11px;
+}
+
+/* 추천 이유 */
+.ai-reasons {
+  margin: 16px 0 0;
+  padding: 14px 16px 14px 32px;
+  border-radius: 12px;
+  background: var(--bg-beige, #f3f3f3);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-sub, #8b7355);
+}
+
+/* 버튼 */
+.ai-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ai-btn {
+  flex: 1;
+  padding: 13px 0;
+  border: 1px solid var(--line, #e5e5e5);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text, #2b2118);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-btn.main {
+  border-color: transparent;
+  background: #1a1a1a;
+  color: #fff8ee;
+}
+
+.ai-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ai-state .ai-btn {
+  flex: none;
+  padding: 12px 24px;
+}
+
+.ai-notice {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--brown, #8b5e3c);
+}
+
+.ai-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0;
+  border: none;
+  background: none;
+  color: var(--text-sub, #8b7355);
+  font-size: 14px;
+  cursor: pointer;
+}

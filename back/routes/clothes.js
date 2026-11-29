@@ -22,7 +22,7 @@ router.get("/", async (req, res) => {
 
 // 옷 추가 (사진 포함)  POST /api/clothes
 router.post("/", upload.single("image"), async (req, res) => {
-  const { name, category } = req.body;
+  const { name, category, color, season, memo } = req.body;
   const file = req.file;
 
   // 1. 사진을 Storage에 올리기
@@ -45,6 +45,9 @@ router.post("/", upload.single("image"), async (req, res) => {
       user_id: req.user.id,
       name,
       category,
+      color: color || null,
+      season: season || null,
+      memo: memo || null,
       image_url: urlData.publicUrl,
     })
     .select()

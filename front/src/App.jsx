@@ -4,6 +4,7 @@ import "./App.css";
 import Menu from "./components/Menu.jsx";
 import Home from "./pages/Home.jsx";
 import Closet from "./pages/Closet.jsx";
+import AiCoord from "./pages/AiCoord.jsx";
 import Calendar from "./pages/Calendar.jsx";
 import My from "./pages/My.jsx";
 import Login from "./pages/Login.jsx";
@@ -19,6 +20,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/closet" element={<Closet />} />
+            <Route path="/ai" element={<AiCoord />} />
             <Route path="/cal" element={<Calendar />} />
             <Route path="/my" element={<My />} />
             <Route path="/login" element={<Login />} />

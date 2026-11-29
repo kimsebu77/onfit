@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import { GoHomeFill } from "react-icons/go";
 import { BiCloset } from "react-icons/bi";
 import {
-  IoSearch,
+  IoSparkles,
   IoCalendarNumber,
   IoCalendarNumberOutline,
 } from "react-icons/io5";
@@ -26,13 +26,13 @@ function Menu() {
       </NavLink>
 
       <NavLink
-        to="/search"
+        to="/ai"
         className={({ isActive }) =>
           isActive ? "AI-nav-item active" : "AI-nav-item"
         }
       >
         <span className="AI-icon-wrap">
-          <IoSearch size={27} color="#fff8ee" />
+          <IoSparkles size={27} color="#fff8ee" />
         </span>
         <span>AI 코디</span>
       </NavLink>

@@ -4,6 +4,7 @@ import clothesRouter from "./routes/clothes.js";
 import outfitsRouter from "./routes/outfits.js";
 import wearLogsRouter from "./routes/wearLogs.js";
 import homeRouter from "./routes/home.js";
+import aiRouter from "./routes/ai.js";
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use("/api/clothes", clothesRouter);
 app.use("/api/outfits", outfitsRouter);
 app.use("/api/wear-logs", wearLogsRouter);
 app.use("/api/home", homeRouter);
+app.use("/api/ai", aiRouter);
 
 // 에러가 나면 여기로 모인다
 app.use((err, req, res, next) => {
