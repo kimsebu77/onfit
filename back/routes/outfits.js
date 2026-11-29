@@ -50,6 +50,20 @@ router.post("/", async (req, res) => {
   res.json(outfit);
 });
 
+// 코디 이름 바꾸기  PATCH /api/outfits/3   body: { name }
+router.patch("/:id", async (req, res) => {
+  const { name } = req.body;
+
+  const { error } = await db
+    .from("outfits")
+    .update({ name })
+    .eq("id", req.params.id)
+    .eq("user_id", req.user.id); // 내 코디만 바꿀 수 있게
+
+  if (error) throw error;
+  res.json({ message: "수정 완료" });
+});
+
 // 코디 삭제  DELETE /api/outfits/3
 router.delete("/:id", async (req, res) => {
   const { error } = await db

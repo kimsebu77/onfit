@@ -4,6 +4,7 @@ import { api } from "../api";
 import { CATEGORIES } from "../clothesOptions";
 import AddClothesModal from "../components/AddClothesModal";
 import ClothesDetailModal from "../components/ClothesDetailModal";
+import OutfitDetailModal from "../components/OutfitDetailModal";
 import {
   FaPlus,
   FaCamera,
@@ -27,6 +28,7 @@ function Closet() {
 
   const [newFile, setNewFile] = useState(null); // 추가할 사진 (있으면 추가 모달 열림)
   const [detailItem, setDetailItem] = useState(null); // 상세 볼 옷 (있으면 상세 모달 열림)
+  const [detailOutfit, setDetailOutfit] = useState(null); // 상세 볼 코디
 
   // 코디 만들기 시트
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -180,7 +182,12 @@ function Closet() {
           ) : (
             <div className="closet-grid">
               {outfits.map((outfit) => (
-                <div key={outfit.id} className="closet-card">
+                <button
+                  type="button"
+                  key={outfit.id}
+                  className="closet-card"
+                  onClick={() => setDetailOutfit(outfit)}
+                >
                   <div className="outfit-collage">
                     {outfit.clothes.slice(0, 4).map((c) => (
                       <div key={c.id} className="collage-cell">
@@ -194,7 +201,7 @@ function Closet() {
                   </div>
                   <p className="closet-name">{outfit.name}</p>
                   <p className="closet-sub">옷 {outfit.clothes.length}벌</p>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -277,6 +284,18 @@ function Closet() {
           onClose={() => setDetailItem(null)}
           onDeleted={() => {
             setDetailItem(null);
+            loadData();
+          }}
+        />
+      )}
+
+      {/* 코디 상세 모달 (이름 바꾸기) */}
+      {detailOutfit && (
+        <OutfitDetailModal
+          outfit={detailOutfit}
+          onClose={() => setDetailOutfit(null)}
+          onChanged={() => {
+            setDetailOutfit(null);
             loadData();
           }}
         />
