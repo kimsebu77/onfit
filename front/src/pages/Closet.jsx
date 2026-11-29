@@ -1,6 +1,9 @@
 import "./Closet.css";
 import { useState, useEffect } from "react";
 import { api } from "../api";
+import { CATEGORIES } from "../clothesOptions";
+import AddClothesModal from "../components/AddClothesModal";
+import ClothesDetailModal from "../components/ClothesDetailModal";
 import {
   FaPlus,
   FaCamera,
@@ -10,7 +13,7 @@ import {
   FaXmark,
 } from "react-icons/fa6";
 
-const categories = ["전체", "상의", "하의", "아우터", "신발", "액세서리"];
+const categories = ["전체", ...CATEGORIES];
 
 function Closet() {
   const [tab, setTab] = useState("clothes"); // "clothes" | "outfits"
@@ -21,6 +24,9 @@ function Closet() {
   const [keyword, setKeyword] = useState("");
 
   const [fabOpen, setFabOpen] = useState(false);
+
+  const [newFile, setNewFile] = useState(null); // 추가할 사진 (있으면 추가 모달 열림)
+  const [detailItem, setDetailItem] = useState(null); // 상세 볼 옷 (있으면 상세 모달 열림)
 
   // 코디 만들기 시트
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -46,19 +52,12 @@ function Closet() {
     .filter((item) => selected === "전체" || item.category === selected)
     .filter((item) => item.name.includes(keyword));
 
-  // 사진 선택 → 서버로 업로드
-  const handleFile = async (e) => {
+  // 사진 선택 → 옷 추가 모달 열기
+  const handleFile = (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
-    const formData = new FormData();
-    formData.append("image", file);
-    formData.append("name", "새 옷");
-    formData.append("category", selected === "전체" ? "상의" : selected);
-
-    await api("/clothes", "POST", formData);
-    await loadData();
-
+    setNewFile(file);
     setFabOpen(false);
     e.target.value = "";
   };
@@ -152,14 +151,22 @@ function Closet() {
 
           <div className="closet-grid">
             {filtered.map((item) => (
-              <div key={item.id} className="closet-card">
+              <button
+                type="button"
+                key={item.id}
+                className="closet-card"
+                onClick={() => setDetailItem(item)}
+              >
                 <div className="closet-thumb">
                   {item.image_url && (
                     <img src={item.image_url} alt={item.name} />
                   )}
                 </div>
                 <p className="closet-name">{item.name}</p>
-              </div>
+                <p className="closet-sub">
+                  {[item.category, item.color].filter(Boolean).join(" · ")}
+                </p>
+              </button>
             ))}
           </div>
         </>
@@ -249,6 +256,31 @@ function Closet() {
           <FaPlus />
         </button>
       </div>
+
+      {/* 옷 추가 모달 */}
+      {newFile && (
+        <AddClothesModal
+          file={newFile}
+          defaultCategory={selected === "전체" ? "상의" : selected}
+          onClose={() => setNewFile(null)}
+          onSaved={() => {
+            setNewFile(null);
+            loadData();
+          }}
+        />
+      )}
+
+      {/* 옷 상세 모달 */}
+      {detailItem && (
+        <ClothesDetailModal
+          item={detailItem}
+          onClose={() => setDetailItem(null)}
+          onDeleted={() => {
+            setDetailItem(null);
+            loadData();
+          }}
+        />
+      )}
 
       {/* 코디 만들기 바텀시트 */}
       {sheetOpen && (

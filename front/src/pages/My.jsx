@@ -6,31 +6,14 @@ import {
   FaChevronRight,
   FaUser,
   FaShirt,
-  FaRegHeart,
   FaCalendarDays,
-  FaChartPie,
-  FaPalette,
   FaRightFromBracket,
-  FaPen,
 } from "react-icons/fa6";
 
+// 바로가기 메뉴 (실제로 있는 페이지만)
 const menus = [
-  {
-    title: "나의 활동",
-    items: [
-      { label: "내 옷장", icon: FaShirt, path: "/closet" },
-      { label: "코디 캘린더", icon: FaCalendarDays, path: "/cal" },
-      { label: "즐겨찾기", icon: FaRegHeart, path: "/favorites" },
-      { label: "옷장 통계", icon: FaChartPie, path: "/stats" },
-    ],
-  },
-  {
-    title: "설정",
-    items: [
-      { label: "프로필 수정", icon: FaUser, path: "/profile/edit" },
-      { label: "내 스타일 설정", icon: FaPalette, path: "/style" },
-    ],
-  },
+  { label: "내 옷장", icon: FaShirt, path: "/closet" },
+  { label: "코디 캘린더", icon: FaCalendarDays, path: "/cal" },
 ];
 
 function My() {
@@ -74,15 +57,6 @@ function My() {
           <h2>{me.email.split("@")[0]}</h2>
           <p>{me.email}</p>
         </div>
-
-        <button
-          type="button"
-          className="my-profile-edit"
-          onClick={() => navigate("/profile/edit")}
-          aria-label="프로필 수정"
-        >
-          <FaPen />
-        </button>
       </div>
 
       {/* 통계 */}
@@ -100,32 +74,30 @@ function My() {
         ))}
       </div>
 
-      {/* 메뉴 */}
-      {menus.map((group) => (
-        <section className="my-group" key={group.title}>
-          <h2 className="my-group-title">{group.title}</h2>
+      {/* 바로가기 */}
+      <section className="my-group">
+        <h2 className="my-group-title">바로가기</h2>
 
-          <div className="my-menu">
-            {group.items.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  type="button"
-                  className="my-menu-item"
-                  key={item.label}
-                  onClick={() => navigate(item.path)}
-                >
-                  <span className="my-menu-icon">
-                    <Icon />
-                  </span>
-                  <span className="my-menu-label">{item.label}</span>
-                  <FaChevronRight className="my-menu-arrow" />
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+        <div className="my-menu">
+          {menus.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                type="button"
+                className="my-menu-item"
+                key={item.label}
+                onClick={() => navigate(item.path)}
+              >
+                <span className="my-menu-icon">
+                  <Icon />
+                </span>
+                <span className="my-menu-label">{item.label}</span>
+                <FaChevronRight className="my-menu-arrow" />
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <button type="button" className="my-logout" onClick={handleLogout}>
         <FaRightFromBracket />

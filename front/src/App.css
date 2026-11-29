@@ -6,6 +6,14 @@ html,
 body {
   margin: 0;
   background: #1a1a1a;
+  font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* 버튼, 입력창도 같은 글꼴 */
+button,
+input,
+textarea {
+  font-family: inherit;
 }
 
 .app-shell {

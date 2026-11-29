@@ -64,25 +64,6 @@
   color: var(--text-sub);
 }
 
-.my-profile-edit {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-cream);
-  color: var(--brown);
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease-pop);
-}
-
-.my-profile-edit:active {
-  transform: scale(0.9);
-}
 
 /* ===== 통계 ===== */
 .my-stats {
