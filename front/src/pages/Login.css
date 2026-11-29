@@ -1,0 +1,70 @@
+.login {
+  --camel-grad: linear-gradient(145deg, #c49a6c, #8b5e3c);
+  --camel: #c49a6c;
+  --text: #2b2118;
+  --text-sub: #8b7355;
+  --line: #e5e5e5;
+
+  padding-top: 60px;
+  color: var(--text);
+}
+
+.login-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.login-desc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 18px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  border-color: var(--camel);
+}
+
+.login-error {
+  margin: 0;
+  font-size: 13px;
+  color: #c0533a;
+}
+
+.login-btn {
+  margin-top: 6px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 14px;
+  background: var(--camel-grad);
+  color: #fff8ee;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-switch {
+  display: block;
+  margin: 16px auto 0;
+  border: none;
+  background: none;
+  color: var(--text-sub);
+  font-size: 13px;
+  cursor: pointer;
+}

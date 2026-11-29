@@ -1,0 +1,218 @@
+/* ===== 네비 바 ===== */
+.bottom-nav {
+  --nav-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  position: fixed;
+  bottom: 0;
+  z-index: 5;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 430px;
+  height: 70px;
+  border-radius: 15px 15px 0 0;
+  background: black;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+/* ===== 일반 탭 ===== */
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #b5b5b5;
+  text-decoration: none;
+  stroke: none;
+  transition:
+    transform 0.25s var(--nav-pop),
+    color 0.25s ease;
+}
+
+.nav-item > span {
+  color: currentColor;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.nav-item:active {
+  transform: scale(0.88);
+}
+
+.nav-item.active {
+  color: #d9ae7e;
+}
+
+/* 활성 탭 아이콘: 톡 튀어 오르기 */
+.nav-item.active svg,
+.nav-item.active img {
+  animation: tabJump 0.45s var(--nav-pop);
+}
+
+@keyframes tabJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-2px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nav-item.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 글씨 살짝 올라오며 색 변경 */
+.nav-item.active > span {
+  animation: labelFade 0.3s ease;
+}
+
+@keyframes labelFade {
+  from {
+    opacity: 0.4;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== AI 코디 탭 ===== */
+.AI-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e8d3b0;
+  text-decoration: none;
+  stroke: none;
+  transition: color 0.25s ease;
+}
+
+.AI-nav-item.active {
+  color: #d9ae7e;
+}
+
+.AI-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #fff8ee;
+  margin-top: -14px;
+
+  /* 흐르는 그라데이션 + 둥둥 떠 있는 느낌 */
+  background: linear-gradient(
+    -45deg,
+    #c49a6c,
+    #8b5e3c,
+    #c69f73,
+    #a06b44,
+    #c49a6c
+  );
+  background-size: 300% 300%;
+  box-shadow: 0 4px 10px rgba(196, 154, 108, 0.35);
+  animation:
+    aiFlow 5s ease infinite,
+    aiFloat 3s ease-in-out infinite;
+
+  transition:
+    transform 0.25s var(--nav-pop),
+    border-radius 0.3s ease;
+}
+
+.AI-icon-wrap svg {
+  transition: transform 0.3s var(--nav-pop);
+}
+
+@keyframes aiFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aiFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+.AI-nav-item:active .AI-icon-wrap {
+  transform: scale(0.9);
+  border-radius: 50%;
+}
+
+/* AI 활성: 밝은 톤 + 퍼지는 빛 + 아이콘 회전 */
+.AI-nav-item.active .AI-icon-wrap {
+  color: #ffffff;
+  background: linear-gradient(
+    -45deg,
+    #d9ae7e,
+    #a06b44,
+    #e6bd8c,
+    #b57b50,
+    #d9ae7e
+  );
+  background-size: 300% 300%;
+  animation:
+    aiFlow 5s ease infinite,
+    aiFloat 3s ease-in-out infinite,
+    aiPulse 2s ease-out infinite;
+}
+
+.AI-nav-item.active .AI-icon-wrap svg {
+  animation: aiSpin 0.6s var(--nav-pop);
+}
+
+@keyframes aiPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 174, 126, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(217, 174, 126, 0);
+  }
+}
+
+@keyframes aiSpin {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* 글씨 span만 (아이콘 래퍼 제외) */
+.AI-nav-item > span:not(.AI-icon-wrap) {
+  color: currentColor;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* 움직임 줄이기 설정한 사용자 배려 */
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav *,
+  .bottom-nav *::before {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}
